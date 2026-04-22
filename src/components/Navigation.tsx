@@ -26,15 +26,14 @@ export default function Navigation() {
   return (
     <>
       <nav
-        style={{ fontFamily: "Cabinet Grotesk, sans-serif" }}
-        className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-4 flex items-center justify-between transition-all duration-300
-          ${scrolled ? "shadow-[0_2px_20px_rgba(15,14,12,0.08)]" : ""}
-          border-b-2 border-[#D8D4CC]`}
-        style={{
-          background: "var(--cream)",
-          fontFamily: "Cabinet Grotesk, sans-serif",
-        }}
-      >
+  className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-4 flex items-center justify-between transition-all duration-300
+    ${scrolled ? "shadow-[0_2px_20px_rgba(15,14,12,0.08)]" : ""}
+    border-b-2 border-[#D8D4CC]`}
+  style={{
+    background: "var(--cream)",
+    fontFamily: "Cabinet Grotesk, sans-serif",
+  }}
+>
         <a
           href="#"
           onClick={(e) => {
