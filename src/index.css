@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f5f2ec;
+  --cream-dk: #ede9e0;
+  --green: #2d4a3e;
+  --green-lt: #3d6b5a;
+  --green-bg: #e4edea;
+  --ink: #0f0e0c;
+  --ink-mid: #555550;
+  --ink-soft: #999990;
+  --border: #d8d4cc;
+  --white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+::selection {
+  background: var(--green);
+  color: var(--cream);
+}
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ── Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-d1 {
+  transition-delay: 0.08s;
+}
+.reveal-d2 {
+  transition-delay: 0.16s;
+}
+.reveal-d3 {
+  transition-delay: 0.24s;
+}
+.reveal-d4 {
+  transition-delay: 0.32s;
+}
+
+/* ── Marquee ── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Float cards ── */
+.float-card-1 {
+  animation: float1 3.8s ease-in-out infinite;
+}
+.float-card-2 {
+  animation: float2 3.2s ease-in-out infinite;
+  animation-delay: 0.9s;
+}
+.float-card-3 {
+  animation: float3 4.2s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+@keyframes float1 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0deg);
+  }
+}
+@keyframes float2 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+}
+@keyframes float3 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(0.8deg);
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.animate-blink {
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ── Hard-shadow cards ── */
+.card-hard {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+.card-hard:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.card-cream {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--cream);
+  transition: border-color 0.15s ease;
+}
+.card-cream:hover {
+  border-color: var(--ink);
+}
+
+/* ── Buttons ── */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 14px 30px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #4a4a44;
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+.btn-ink:hover {
+  box-shadow: 6px 6px 0 #333;
+  transform: translate(-1px, -1px);
+}
+.btn-ink:active {
+  box-shadow: 1px 1px 0 #555;
+  transform: translate(3px, 3px);
+}
+
+.btn-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green);
+  color: #fff;
+  border: 2px solid var(--green);
+  border-radius: 100px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 14px 30px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+.btn-green:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+.btn-green:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 13px 28px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--border);
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s,
+    background 0.12s,
+    color 0.12s;
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 5px 5px 0 #555;
+  transform: translate(-1px, -1px);
+}
+.btn-outline:active {
+  box-shadow: 1px 1px 0 var(--border);
+  transform: translate(3px, 3px);
+}
+
+.btn-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--cream);
+  border-radius: 100px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 14px 30px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+.btn-cream:hover {
+  box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.25);
+  transform: translate(-1px, -1px);
+}
+.btn-cream:active {
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translate(3px, 3px);
+}
+
+/* ── Section label pills ── */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.section-pill-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-bg);
+  border: 2px solid var(--green);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+/* Add to your global styles or a CSS module */
+.problems-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.problems-section .bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.circle-1 {
+  width: 40vw;
+  height: 40vw;
+  top: 10%;
+  left: -10vw;
+}
+
+.circle-2 {
+  width: 30vw;
+  height: 30vw;
+  bottom: 20%;
+  right: -5vw;
+  background: radial-gradient(circle, var(--ink) 0%, transparent 70%);
+  opacity: 0.05;
+}
+
+.circle-3 {
+  width: 20vw;
+  height: 20vw;
+  top: 50%;
+  left: 30%;
+  background: radial-gradient(circle, var(--cream) 0%, transparent 70%);
+  opacity: 0.1;
+}
+
+@media (max-width: 768px) {
+  .circle-1, .circle-2, .circle-3 {
+    display: none;
+  }
+}
