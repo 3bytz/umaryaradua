@@ -26,14 +26,14 @@ export default function Navigation() {
   return (
     <>
       <nav
-  className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-4 flex items-center justify-between transition-all duration-300
-    ${scrolled ? "shadow-[0_2px_20px_rgba(15,14,12,0.08)]" : ""}
-    border-b-2 border-[#D8D4CC]`}
-  style={{
-    background: "var(--cream)",
-    fontFamily: "Cabinet Grotesk, sans-serif",
-  }}
->
+        className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-4 flex items-center justify-between transition-all duration-300
+          ${scrolled ? "shadow-[0_2px_20px_rgba(15,14,12,0.08)]" : ""}
+          border-b-2 border-[#D8D4CC]`}
+        style={{
+          background: "var(--cream)",
+          fontFamily: "Cabinet Grotesk, sans-serif",
+        }}
+      >
         <a
           href="#"
           onClick={(e) => {
@@ -46,7 +46,7 @@ export default function Navigation() {
             fontFamily: "Cabinet Grotesk, sans-serif",
           }}
         >
-          Umar<span style={{ color: "var(--green)" }}>.</span>
+          Umar<span style={{ color: "var(--green)" }}>.Yaradua</span>
         </a>
 
         {/* Desktop pill nav */}
@@ -105,7 +105,9 @@ export default function Navigation() {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 transition-all duration-300 ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 transition-all duration-300 ${
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
         style={{ background: "var(--cream)" }}
       >
         <button
